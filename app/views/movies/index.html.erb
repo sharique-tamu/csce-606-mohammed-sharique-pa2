@@ -1,0 +1,28 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Movies" %>
+
+<h1>Movies</h1>
+
+<div id="movies">
+  <table>
+    <colgroup>
+      <col class="<%= ('clicked-column-asc' if params[:sort] == 'title' && params[:desc_order]==false) %> <%= ('clicked-column-desc' if params[:sort] == 'title' && params[:desc_order]==true) %>">
+      <col class="<%= ('clicked-column-asc' if params[:sort] == 'rating'&& params[:desc_order]==false )%> <%= ('clicked-column-desc' if params[:sort] == 'rating' && params[:desc_order]==true) %>" >
+      <col class="<%= ('clicked-column-asc' if params[:sort] == 'release_date'&& params[:desc_order]==false)  %> <%= ('clicked-column-desc' if params[:sort] == 'release_date' && params[:desc_order]==true) %>">
+    </colgroup>
+    <thead>
+      <tr> 
+        <th class="<%= ('clicked-column-asc' if params[:sort] == 'title' && params[:desc_order]==false) %> <%= ('clicked-column-desc' if params[:sort] == 'title' && params[:desc_order]==true) %>"><%= link_to "Title", :sort => "title", :clicked => true %> <%= ("↓" if params[:sort] =='title' && params[:desc_order]==true)%> <%=("↑" if params[:sort] =='title' && params[:desc_order]==false) %></th>
+        <th class="<%= ('clicked-column-asc' if params[:sort] == 'rating'&& params[:desc_order]==false )%> <%= ('clicked-column-desc' if params[:sort] == 'rating' && params[:desc_order]==true) %>"><%= link_to "Rating", :sort => "rating", :clicked => true, class: ("clicked-column" if params[:sort] == "rating" ) %><%= ("↓" if params[:sort] =='rating' && params[:desc_order]==true)%> <%=("↑" if params[:sort] =='rating' && params[:desc_order]==false) %></th>
+        <th class="<%= ('clicked-column-asc' if params[:sort] == 'release_date'&& params[:desc_order]==false)  %> <%= ('clicked-column-desc' if params[:sort] == 'release_date' && params[:desc_order]==true) %>"><%= link_to "Release Date", :sort => "release_date", :clicked => true, class: ("clicked-column" if params[:sort] == "release_date" ) %><%= ("↓" if params[:sort] =='release_date' && params[:desc_order]==true)%> <%=("↑" if params[:sort] =='release_date' && params[:desc_order]==false) %></th>
+      </tr>
+    <thead>
+  <tbody>
+  <% @movies.each do |movie| %>
+    <%= render movie %>
+  <% end %>
+  </tbody>
+  </table>
+</div>
+<%= link_to "New movie", new_movie_path %> 

@@ -1,0 +1,21 @@
+<p style="color: green"><%= notice %></p>
+
+<table>
+    <thead>
+      <tr> 
+        <th>Title</th>
+        <th>Rating</th>
+        <th>Release Date</th>
+      </tr>
+    <thead>
+  <tbody>
+<%= render @movie %>
+  </tbody>
+</table>
+
+<div>
+  <%= link_to "Edit this movie", edit_movie_path(@movie) %> |
+  <%= link_to "Back to movies", movies_path %>
+
+  <%= button_to "Destroy this movie", @movie, method: :delete %>
+</div>
